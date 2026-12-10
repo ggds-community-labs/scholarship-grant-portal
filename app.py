@@ -6,7 +6,7 @@ import secrets
 import sys
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import RedirectResponse
-from core import db, e, page, bind_static, form_guard
+from core import db, e, page, bind_static, read_small_form, limit_submission
 TITLE='Scholarship & Grant Portal'
 app=FastAPI(title=TITLE,docs_url=None,redoc_url=None,openapi_url=None)
 bind_static(app)
@@ -47,9 +47,10 @@ def application_form(id:int):
 
 @app.post('/apply/{id}')
 async def apply(id:int,request:Request):
- form_guard(request)
- f=await request.form();alias=str(f.get('alias','')).strip();statement=str(f.get('statement','')).strip()
+ f=await read_small_form(request)
+ alias=str(f.get('alias','')).strip();statement=str(f.get('statement','')).strip()
  if not (2<=len(alias)<=80) or not (30<=len(statement)<=2000): raise HTTPException(422,'Provide a reference name and a statement of at least 30 characters.')
+ limit_submission(request, "apply")
  token=secrets.token_urlsafe(24)
  with db() as c:
   if not c.execute('SELECT 1 FROM opportunities WHERE id=? AND active=1',(id,)).fetchone(): raise HTTPException(404)
