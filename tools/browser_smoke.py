@@ -7,6 +7,7 @@ import socket
 import subprocess
 import sys
 import time
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -14,7 +15,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 with socket.socket() as s:
  s.bind(('127.0.0.1',0)); port=s.getsockname()[1]
-process=subprocess.Popen([sys.executable,'-m','uvicorn','app:app','--host','127.0.0.1','--port',str(port),'--log-level','error'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+test_db=tempfile.TemporaryDirectory()
+process=subprocess.Popen([sys.executable,'-m','uvicorn','app:app','--host','127.0.0.1','--port',str(port),'--log-level','error'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,env={**os.environ,'APP_DEMO_CATALOG':'1','APP_DB':str(Path(test_db.name)/'smoke.sqlite3')})
 try:
  import urllib.request
  for i in range(60):
@@ -75,7 +77,7 @@ try:
   page.wait_for_load_state('networkidle')
   axe_source=(ROOT/'node_modules/axe-core/axe.min.js').read_text()
   a11y=[]
-  for width in (320,1280):
+  for width in (320,360,375,390,430,1280):
    a11y_page=browser.new_page(viewport={'width':width,'height':840})
    a11y_page.goto(f'http://127.0.0.1:{port}/')
    a11y_page.evaluate(axe_source)
@@ -85,6 +87,21 @@ try:
    if ids or not reflow:errors.append(f'accessibility smoke failed at {width}px')
    a11y_page.close()
   result={'route':'/','viewport':'375x812','network':'400ms RTT, 400kbps downstream, 4x CPU throttle','first_useful_heading_ms':first,'encoded_transfer_bytes':total,'requests':cold_count,'entry_js_transfer_bytes':cold_js,'warm_heading_ms':warm_heading_ms,'warm_transfer_bytes':received['bytes'],'a11y':a11y,'horizontal_scroll':horizontal,'first_tab_href':focus,'failures':errors}
+  journey=browser.new_page(viewport={'width':320,'height':700},is_mobile=True,has_touch=True)
+  journey.goto(f'http://127.0.0.1:{port}/')
+  journey.get_by_role('link',name='Practice STEM Bursary',exact=True).click()
+  journey.get_by_role('heading',name='Who can apply').wait_for()
+  journey.get_by_role('link',name='Apply',exact=True).click()
+  journey.get_by_label('Applicant reference name').fill('Synthetic test applicant')
+  journey.get_by_label('Why are you applying?').fill('A fictional application statement for the automated browser test.')
+  journey.get_by_role('button',name='Preview application').click()
+  journey.get_by_role('heading',name='Review your application').wait_for()
+  journey.get_by_role('button',name='Edit application').click()
+  assert journey.get_by_label('Applicant reference name').input_value()=='Synthetic test applicant'
+  journey.get_by_role('button',name='Preview application').click()
+  journey.get_by_role('button',name='Send application').click()
+  journey.get_by_role('heading',name='Application received').wait_for()
+  result['journey_320px']='detail → enter details → review → edit → submit → receipt passed'
   print(json.dumps(result,indent=2))
   ctx.close();browser.close()
   if errors:sys.exit(1)
@@ -92,3 +109,4 @@ finally:
  process.terminate()
  try:process.wait(timeout=5)
  except subprocess.TimeoutExpired:process.kill()
+ test_db.cleanup()
