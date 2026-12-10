@@ -60,3 +60,9 @@ The asset build runs the actual upstream `ggds-css-subset` tool on `app.py` and 
 Public submissions accept **URL-encoded forms only**, enforce a **20,000-byte streamed body limit**, reject duplicate fields and accept at most eight fields. There is a SQLite-backed per-client limit of **10 accepted submissions per hour** with HTTP 429 and Retry-After. Client identifiers are HMAC-hashed rather than storing raw IP addresses.
 
 Set a long, random `APP_RATE_SECRET` consistently across workers. Configure trusted proxy handling server-side; do not trust unverified forwarded-IP headers. A shared database is necessary for consistent limits across instances. These basic protections are not a substitute for authentication, verified organisation roles, spam controls or privacy review; do not treat this as production ready.
+
+## Catalogue and preview journey
+
+The directory compares funding type, study level and deadline. Each listing includes eligibility, requirements and provider context where published. The application form supports a review step and editing without storing a draft. A successful submit creates a private status receipt. The CLI review command updates the existing receipt status.
+
+For local demos only, set `APP_DB` to a disposable path and `APP_DEMO_CATALOG=1` before starting the server, or run `python app.py seed-demo` against that disposable database. Seeding is idempotent, and all six examples are fictional. Do not enable demo seeding against production data. The next iteration still needs institution-managed publishing, role-based reviewer workflows, secure account-backed drafts and real-device testing.

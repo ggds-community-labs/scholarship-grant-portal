@@ -64,3 +64,50 @@ def test_submission_rate_limit_without_client_ip_storage():
         keys=conn.execute('SELECT DISTINCT client_key FROM submission_limits').fetchall()
         assert len(keys)==1 and len(keys[0][0])==64
         assert 'testclient' not in keys[0][0]
+
+
+def test_synthetic_catalog_facets_provider_and_closed_state():
+    from app import seed_demo
+    c = TestClient(app)
+    seed_demo()
+    seed_demo()
+    page = c.get('/?kind=Scholarship&level=Undergraduate&availability=Open')
+    assert page.status_code == 200
+    assert '1 matching opportunity' in page.text
+    assert page.text.count('Practice STEM Bursary') == 1
+    assert 'Public Interest Research Fellowship' not in page.text
+    with db() as conn:
+        oid = conn.execute("SELECT id FROM opportunities WHERE title='Practice STEM Bursary'").fetchone()[0]
+        closed_id = conn.execute("SELECT id FROM opportunities WHERE title='Night School Returner Award'").fetchone()[0]
+    detail = c.get(f'/opportunities/{oid}')
+    assert 'Who can apply' in detail.text and 'What to prepare' in detail.text
+    assert 'fictional provider' in detail.text and 'Illustrative first-year tuition' in detail.text
+    assert c.get(f'/apply/{closed_id}').status_code == 409
+    assert c.post(f'/apply/{closed_id}/review', data={'alias':'Sample applicant','statement':'A long enough sample statement for a synthetic award.'}).status_code == 409
+    assert c.post(f'/apply/{closed_id}', data={'alias':'Sample applicant','statement':'A long enough sample statement for a synthetic award.'}).status_code == 409
+
+
+def test_application_review_edit_errors_and_no_draft_persistence():
+    from app import seed_demo
+    c = TestClient(app)
+    seed_demo()
+    with db() as conn:
+        oid = conn.execute("SELECT id FROM opportunities WHERE title='Practice STEM Bursary'").fetchone()[0]
+        before = conn.execute('SELECT COUNT(*) FROM applications').fetchone()[0]
+    route = f'/apply/{oid}'
+    fields = {'alias':'Test <name>', 'statement':'My fictional example statement is intentionally longer than thirty characters.'}
+    bad = c.post(route+'/review', data={'alias':'a', 'statement':'short'})
+    assert bad.status_code == 422 and 'id="statement-error"' in bad.text and 'aria-invalid="true"' in bad.text
+    preview = c.post(route+'/review', data=fields)
+    assert preview.status_code == 200 and 'Review your application' in preview.text
+    assert 'Test &lt;name&gt;' in preview.text and 'Test <name>' not in preview.text
+    assert 'Edit application' in preview.text and 'Send application' in preview.text
+    edit = c.post(route+'/edit', data=fields)
+    assert edit.status_code == 200 and 'Preview application' in edit.text and 'My fictional example' in edit.text
+    with db() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM applications').fetchone()[0] == before
+        conn.execute('DELETE FROM submission_limits')
+    submitted = c.post(route, data=fields, follow_redirects=False)
+    assert submitted.status_code == 303
+    receipt = c.get(submitted.headers['location'])
+    assert 'Application received' in receipt.text and 'My fictional example' not in receipt.text
