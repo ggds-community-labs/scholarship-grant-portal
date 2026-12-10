@@ -68,3 +68,69 @@ button,.action{min-height:44px;cursor:pointer}
 }
 @media(min-width:66rem){.catalog-filter{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) max-content}}
 @media(max-width:30rem){h1{font-size:var(--ggds-font-size-2xl,1.6rem)}.site-header,main,.site-footer{padding:.85rem}}
+
+/* Reference-led scholarship UI — distinct course/dashboard composition.
+   Application extension only. Official GGDS controls and tokens remain intact. */
+:root{--sch-ink:var(--ggds-color-text,#14213d);--sch-muted:var(--ggds-color-text-muted,#4a5568);--sch-line:var(--ggds-color-border-subtle,#d5dbe5);--sch-blue:var(--ggds-color-link,#005f8f);--sch-canvas:var(--ggds-color-surface-sunken,#f5f7fa);--sch-shadow:0 6px 24px #14213d0b}
+body{background:var(--sch-canvas);color:var(--sch-ink)}
+h1,h2,h3{letter-spacing:-.052em}
+.site-header{background:white;border-bottom:1px solid var(--sch-line);min-height:66px;padding:12px max(18px,calc((100% - 73rem)/2))}
+.site-header strong{letter-spacing:-.04em;font-size:1rem;color:var(--sch-ink)}
+.site-header a{font-size:.78rem;font-weight:680;text-decoration:none;color:var(--sch-ink)}
+.site-header a:hover{text-decoration:underline;color:var(--sch-blue)}
+main,.site-footer{max-width:76rem;padding-inline:clamp(16px,3vw,34px)}
+.opportunity-hero{background:#232e49;color:#fff;border:1px solid #344361;border-radius:15px;box-shadow:var(--sch-shadow);padding:clamp(24px,4vw,47px);gap:clamp(20px,4vw,46px)}
+.opportunity-hero h1{color:#fff;font-size:clamp(2.2rem,4.1vw,3.75rem);letter-spacing:-.075em;max-width:15ch;margin-bottom:16px}
+.opportunity-hero p:not(.section-label){font-size:clamp(.87rem,1.2vw,1.02rem);line-height:1.7;color:#e0e6f0}
+.opportunity-hero .section-label{color:#f4dc95}
+.opportunity-hero .process-note{font-size:.77rem!important;letter-spacing:.01em;opacity:.9;margin-top:23px}
+.opportunity-hero .process-note span{padding:0 .45rem}
+.spotlight{background:#fff;color:var(--sch-ink);border:0;border-radius:12px;padding:clamp(19px,3vw,29px);box-shadow:0 15px 36px #0e1c3550}
+.spotlight .section-label{color:var(--sch-blue)}
+.spotlight h2{font-size:clamp(1.35rem,2.2vw,1.9rem);letter-spacing:-.06em;line-height:1.2}
+.spotlight p:not(.section-label){color:var(--sch-muted);font-size:.85rem;line-height:1.65}
+.spotlight .ggds-button,.spotlight .secondary-link{font-size:.82rem}
+.spotlight .secondary-link{color:var(--sch-blue)}
+.section-label{font-size:.7rem;letter-spacing:.12em;color:var(--sch-blue)}
+.catalog-filter{background:#fff;border:1px solid #e0e6eb;border-radius:12px;box-shadow:var(--sch-shadow);padding:clamp(14px,2.3vw,21px);gap:12px}
+.catalog-filter .ggds-label{font-size:.78rem;font-weight:720}
+.catalog-filter :is(input,select){font-size:.85rem;border-radius:8px;min-height:44px}
+.catalog-filter button{font-size:.82rem;border-radius:8px;min-height:44px;white-space:normal}
+.section-head{margin-block:26px 12px}
+.section-head h2{font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.2}
+.section-head>p{font-size:.78rem;font-weight:650}
+.award-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.opportunity-card{background:white;border:1px solid #e1e7eb;border-radius:12px;padding:clamp(16px,2vw,22px);min-height:220px;box-shadow:var(--sch-shadow);display:flex;flex-direction:column;transition:transform .16s,border-color .16s}
+.opportunity-card:hover{border-color:#b8c9da;transform:translateY(-2px)}
+.opportunity-card .award-meta{font-size:.73rem;font-weight:760;color:var(--sch-muted);margin:0 0 20px}
+.opportunity-card .ggds-card__title{font-size:clamp(1.05rem,1.5vw,1.35rem);letter-spacing:-.045em;margin:0 0 11px;line-height:1.25}
+.opportunity-card .ggds-card__title a{color:var(--sch-ink);text-decoration:none}
+.opportunity-card .ggds-card__title a:hover{color:var(--sch-blue);text-decoration:underline}
+.opportunity-card .provider{font-size:.72rem;font-weight:700;color:var(--ggds-color-text-muted,#4a5568);margin:0 0 13px}
+.opportunity-card .ggds-card__body{font-size:.82rem;line-height:1.65;color:var(--sch-muted);margin:0 0 18px}
+.opportunity-card .card-meta{font-size:.7rem;color:var(--sch-muted);gap:9px}
+.panel{border:1px solid #e1e7eb;border-radius:12px;box-shadow:var(--sch-shadow);padding:clamp(17px,2.5vw,27px)}
+.detail-hero{background:#fff;border:1px solid #e1e7eb;border-radius:14px;box-shadow:var(--sch-shadow);padding:clamp(24px,4vw,41px);margin-block:16px 23px}
+.detail-hero h1{font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:-.065em;line-height:1.15}
+.detail-hero p:not(.section-label){color:var(--sch-muted);font-size:.92rem;line-height:1.65}
+.detail-layout{gap:clamp(19px,3vw,42px)}
+.detail-layout section{background:#fff;padding:clamp(19px,2.5vw,28px);border:1px solid #e1e7eb;border-radius:12px;box-shadow:var(--sch-shadow)}
+.detail-layout section+section{margin-top:12px}
+.detail-layout h2{font-size:1.2rem;margin-bottom:13px}
+.detail-layout section li{margin:7px 0;font-size:.88rem;line-height:1.65}
+.detail-aside{position:sticky;top:18px;background:#fff}
+.detail-aside h2{font-size:1.2rem}
+.fact-list>div{padding:11px 0}
+.fact-list dt{color:var(--sch-muted);font-size:.73rem}
+.fact-list dd{font-size:.88rem;line-height:1.55}
+.stack .ggds-label{font-weight:700;font-size:.85rem}
+.stack :is(.ggds-input,.ggds-textarea){font-size:.93rem;border-radius:8px}
+.steps li{border-radius:24px;font-size:.8rem;padding:8px 13px;background:#fff}
+.steps [aria-current]{background:var(--ggds-color-brand-100,#dceff9);border-color:var(--sch-blue);color:var(--sch-ink)}
+.application-summary{background:#fff}
+.site-footer{margin-top:36px;color:var(--sch-muted);font-size:.73rem;padding-block:22px}
+@media(min-width:45rem){.opportunity-hero.has-featured{grid-template-columns:minmax(0,1.15fr) minmax(280px,.95fr)}}
+@media(max-width:65rem){.award-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:45rem){.opportunity-hero.has-featured{grid-template-columns:1fr}.opportunity-hero{padding:23px}.opportunity-hero h1{font-size:2.3rem}.award-grid{grid-template-columns:1fr}.opportunity-card{min-height:0;padding:18px}.opportunity-card .award-meta{margin-bottom:10px}.detail-aside{position:static}.catalog-filter{grid-template-columns:1fr 1fr}.catalog-filter .search-field,.catalog-filter button{grid-column:1/-1}}
+@media(max-width:29rem){.catalog-filter{grid-template-columns:1fr}.opportunity-hero h1{font-size:2.05rem}.site-header{gap:4px;padding:9px 16px}.opportunity-hero .process-note span{padding:0 .1rem}}
+@media(prefers-reduced-motion:reduce){.opportunity-card{transition:none}.opportunity-card:hover{transform:none}}
