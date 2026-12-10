@@ -106,7 +106,7 @@ main,.site-footer{max-width:76rem;padding-inline:clamp(16px,3vw,34px)}
 .opportunity-card .ggds-card__title{font-size:clamp(1.05rem,1.5vw,1.35rem);letter-spacing:-.045em;margin:0 0 11px;line-height:1.25}
 .opportunity-card .ggds-card__title a{color:var(--sch-ink);text-decoration:none}
 .opportunity-card .ggds-card__title a:hover{color:var(--sch-blue);text-decoration:underline}
-.opportunity-card .provider{font-size:.72rem;font-weight:700;color:#708092;margin:0 0 13px}
+.opportunity-card .provider{font-size:.72rem;font-weight:700;color:var(--ggds-color-text-muted,#4a5568);margin:0 0 13px}
 .opportunity-card .ggds-card__body{font-size:.82rem;line-height:1.65;color:var(--sch-muted);margin:0 0 18px}
 .opportunity-card .card-meta{font-size:.7rem;color:var(--sch-muted);gap:9px}
 .panel{border:1px solid #e1e7eb;border-radius:12px;box-shadow:var(--sch-shadow);padding:clamp(17px,2.5vw,27px)}
